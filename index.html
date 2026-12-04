@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#002349">
+<title>Allen &amp; Co – CTV</title>
+<style>
+html,body{margin:0;height:100%;background:#002349}
+iframe{position:fixed;left:0;top:0;width:100%;height:100%;border:0;background:#fff}
+</style>
+</head>
+<body>
+<iframe id="khung" title="Allen &amp; Co – CTV" allow="clipboard-write"></iframe>
+<script>
+/* Trang cửa của web CTV Allen & Co (link ngắn ctv.allen-and-company.com).
+   Việc 1: mở web CTV (Google Apps Script) trong khung phủ kín màn hình.
+   Việc 2: giữ hộ thông tin đăng ký của máy này (khoá ctv_dk) và trả lại cho web lúc mở, vì iPhone xoá ghi nhớ của khung Google.
+   Chỉ trả lời tin nhắn đến từ chính khung web CTV nằm trong trang này. */
+(function () {
+  /* ĐANG THỬ (04/12/2026): trỏ link thử của bản 95. Khi bản 95 lên link chính thì đổi lại thành link chính:
+     https://script.google.com/macros/s/AKfycbzwP6oDDGVW7S0BHux8lAJCOlmkYCq1LKbNs8Fh3Tbm6imrE0Z_c45bFJfKJNGPGsIx/exec */
+  var WEB = 'https://script.google.com/macros/s/AKfycbyoXj_d3o7s8yIKw-DdlmhXf8t2Hh7xcJZ9KWdZ88FxHSlCfuotqnu58Tmyb03E7o8W/exec';
+  var KHOA = 'ctv_dk';
+  var khung = document.getElementById('khung');
+  var lang = (/[?&]lang=(vi|ja|en|ko|zh)\b/.exec(location.search) || [])[1];
+  khung.src = WEB + (lang ? '?lang=' + lang : '');
+
+  function doc() { try { return localStorage.getItem(KHOA) || ''; } catch (e) { return ''; } }
+  function luu(v) { try { if (v) localStorage.setItem(KHOA, v); else localStorage.removeItem(KHOA); } catch (e) {} }
+  function trongKhung(w) {   // nguồn tin phải nằm trong khung web CTV (tối đa 5 tầng khung lồng nhau)
+    try { for (var i = 0; i < 5 && w; i++) { if (w === khung.contentWindow) return true; if (w === w.parent) break; w = w.parent; } } catch (e) {}
+    return false;
+  }
+  window.addEventListener('message', function (e) {
+    var d = e.data;
+    if (!d || !d.ctv || !/^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/.test(e.origin) || !trongKhung(e.source)) return;
+    if (d.ctv === 'hoi') e.source.postMessage({ctv: 'nho', dk: doc()}, e.origin);
+    else if (d.ctv === 'luu' && (!d.dk || (typeof d.dk === 'string' && d.dk.length < 600))) luu(d.dk);
+  });
+})();
+</script>
+</body>
+</html>
