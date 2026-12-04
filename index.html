@@ -19,9 +19,7 @@ iframe{position:fixed;left:0;top:0;width:100%;height:100%;border:0;background:#f
    Việc 2: giữ hộ thông tin đăng ký của máy này (khoá ctv_dk) và trả lại cho web lúc mở, vì iPhone xoá ghi nhớ của khung Google.
    Chỉ trả lời tin nhắn đến từ chính khung web CTV nằm trong trang này. */
 (function () {
-  /* ĐANG THỬ (04/12/2026): trỏ link thử của bản 95. Khi bản 95 lên link chính thì đổi lại thành link chính:
-     https://script.google.com/macros/s/AKfycbzwP6oDDGVW7S0BHux8lAJCOlmkYCq1LKbNs8Fh3Tbm6imrE0Z_c45bFJfKJNGPGsIx/exec */
-  var WEB = 'https://script.google.com/macros/s/AKfycbyoXj_d3o7s8yIKw-DdlmhXf8t2Hh7xcJZ9KWdZ88FxHSlCfuotqnu58Tmyb03E7o8W/exec';
+  var WEB = 'https://script.google.com/macros/s/AKfycbzwP6oDDGVW7S0BHux8lAJCOlmkYCq1LKbNs8Fh3Tbm6imrE0Z_c45bFJfKJNGPGsIx/exec';   /* link chính của web CTV (từ V1.96, 04/12/2026) */
   var KHOA = 'ctv_dk';
   var khung = document.getElementById('khung');
   var lang = (/[?&]lang=(vi|ja|en|ko|zh)\b/.exec(location.search) || [])[1];
